@@ -8,11 +8,14 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class IndexController extends AbstractController
 {
-    #[Route('/{name}')]
-public function home(string $name): Response
+    #[Route('/')]
+public function home(): Response
 {
-    return $this->render('index.html.twig', [
-        'name' => $name
+    // Test 3: envoyer un tableau d'articles
+    $articles = ['Article 1', 'Article 2', 'Article 3'];
+
+    return $this->render('articles/index.html.twig', [
+        'articles' => $articles
     ]);
 }
 }
